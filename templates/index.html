@@ -359,7 +359,7 @@ function showData(data){
         let iframe = document.createElement("iframe");
         iframe.width = "100%";
         iframe.height = "180";
-        iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(song.id) + "?origin=http://127.0.0.1:5000";
+        iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(song.id) + "?origin=" + encodeURIComponent(window.location.origin);
         iframe.referrerPolicy = "strict-origin-when-cross-origin";  
         iframe.loading = "lazy";
         iframe.title = song.title || "Music video";
