@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Emotion Music Player</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55, #42275a);
+        }
+
+        .login-box {
+            width: 350px;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        h1 { margin-bottom: 10px; }
+
+        p { color: #ddd; }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a { color: #ffd36e; }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <h1>🎧 Welcome Back</h1>
+        <p>Login to Emotion Music Player</p>
+
+        <form method="POST" action="/login">
+            <input type="email" name="email"
+                   placeholder="Enter Email" required>
+
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="/signup">Sign Up</a>
+        </p>
+    </div>
+</body>
+</html>

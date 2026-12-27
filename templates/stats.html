@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Statistics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55, #42275a);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.10);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        h1, .subtitle { text-align: center; }
+
+        .subtitle { color: #ddd; }
+
+        .total {
+            text-align: center;
+            background: rgba(255,255,255,0.12);
+            padding: 20px;
+            margin: 25px auto;
+            border-radius: 15px;
+            max-width: 300px;
+        }
+
+        .total h2 {
+            font-size: 38px;
+            margin: 5px;
+            color: #ffd36e;
+        }
+
+        .chart-box {
+            max-width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>📊 Mood Statistics</h1>
+    <p class="subtitle">Understand your mood patterns</p>
+
+    {% if stats %}
+        <div class="total">
+            <p>Total Mood Selections</p>
+            <h2>{{ stats | sum(attribute='total') }}</h2>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="moodChart"></canvas>
+        </div>
+    {% else %}
+        <div class="empty">No mood data available yet.</div>
+    {% endif %}
+
+    <a href="/" class="back">🏠 Back to Home</a>
+
+</div>
+
+{% if stats %}
+<script>
+    const moodLabels = {{ stats | tojson }}.map(item => item.mood);
+    const moodCounts = {{ stats | tojson }}.map(item => item.total);
+
+    new Chart(document.getElementById('moodChart'), {
+        type: 'pie',
+        data: {
+            labels: moodLabels,
+            datasets: [{
+                data: moodCounts,
+                backgroundColor: [
+                    '#ff6384', '#36a2eb', '#ffce56',
+                    '#9966ff', '#4bc0c0', '#ff9f40',
+                    '#8dd17e', '#e377c2', '#7b68ee',
+                    '#a0a0a0'
+                ],
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                title: {
+                    display: true,
+                    text: 'Your Mood Distribution'
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+</body>
+</html>
