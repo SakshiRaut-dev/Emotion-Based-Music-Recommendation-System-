@@ -190,6 +190,77 @@ body {
     transform: scale(1.05);
     box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
 }
+
+/* MOBILE RESPONSIVE DESIGN */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.header {
+    width: 100%;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px;
+}
+
+.nav-buttons {
+    grid-column: 1 / -1;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-buttons button {
+    margin: 0;
+}
+
+.search-wrapper {
+    min-width: 0;
+}
+
+.header-search {
+    width: 100%;
+    min-width: 0;
+}
+
+.cards {
+    width: 100%;
+    padding: 10px;
+}
+
+.card {
+    width: 100%;
+    max-width: 350px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 25px;
+        padding: 0 12px;
+    }
+
+    .mood-container {
+        padding: 0 10px;
+    }
+
+    .header {
+        padding: 12px 10px;
+    }
+
+    .logout-btn {
+        padding: 8px 14px;
+    }
+
+    #video {
+        max-width: 100%;
+    }
+}
+
 </style>
 </head>
 
